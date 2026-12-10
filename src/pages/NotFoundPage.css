@@ -1,0 +1,26 @@
+/* Todo centrado en el medio de la pantalla */
+.no-encontrada {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 60vh;
+  text-align: center;
+}
+
+/* El 404 gigante */
+.no-encontrada-numero {
+  font-size: 10rem;
+  line-height: 0.8;
+}
+
+.no-encontrada-texto {
+  color: var(--color-gris);
+}
+
+@media (max-width: 768px) {
+  .no-encontrada-numero {
+    font-size: 6rem;
+  }
+}

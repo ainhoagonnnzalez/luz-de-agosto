@@ -1,0 +1,149 @@
+/* El main de la home ocupa todo el ancho y sin padding,
+   para que la portada y las letras lleguen de lado a lado.
+   .home (clase) tiene más prioridad que main (etiqueta), por eso lo sobrescribe */
+.home {
+  max-width: none;
+  padding: 0;
+}
+
+/* ===== 1. PORTADA ===== */
+
+/* position: relative = "los hijos con position: absolute se colocan respecto a mí" */
+.hero {
+  position: relative;
+  height: 85vh; /* 85% de la altura de la pantalla */
+}
+
+.hero-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* rellena el hueco recortando la foto, sin deformarla */
+  filter: grayscale(100%);
+}
+
+.hero-texto {
+  position: absolute;
+  inset: 0; /* = top: 0, right: 0, bottom: 0, left: 0 → ocupa toda la portada */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centrado vertical */
+  align-items: center;     /* centrado horizontal */
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+  background-color: rgba(0, 0, 0, 0.35); /* capa negra semitransparente para que el texto se lea */
+}
+
+/* ===== 2. EL ESTUDIO ===== */
+
+.home-estudio {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px;
+}
+
+.home-estudio-texto {
+  flex: 1; /* ocupa el espacio que deje la foto */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* para que el botón no se estire a todo el ancho */
+  gap: 20px;
+}
+
+.home-estudio-texto p {
+  color: var(--color-gris);
+  max-width: 440px; /* líneas no demasiado largas: se leen mejor */
+}
+
+.home-estudio-foto {
+  width: 380px;
+  aspect-ratio: 4 / 5; /* forma vertical fija, aunque la foto original sea distinta */
+  object-fit: cover;
+}
+
+/* ===== 3. LETRAS DE FONDO ===== */
+
+.letras {
+  position: relative; /* la foto se colocará respecto a esta sección */
+  padding-bottom: 120px; /* hueco negro debajo, donde "cuelga" la foto */
+}
+
+.letras-fondo {
+  background-color: var(--color-crema);
+  color: var(--color-negro);
+  padding: 20px 0;
+  overflow: hidden; /* corta el texto que se sale por los lados */
+}
+
+.letras-fila {
+  font-family: var(--fuente-titulos);
+  font-size: 9rem;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap; /* el texto NO baja a la siguiente línea, sigue recto */
+}
+
+/* La fila del medio empieza más a la izquierda: efecto escalonado */
+.letras-fila-desplazada {
+  margin-left: -180px;
+}
+
+.letras-foto {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%); /* left: 50% + esto = centrada de verdad */
+  width: 300px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ===== 4. LLAMADA A RESERVAR ===== */
+
+.home-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 96px 24px;
+  text-align: center;
+}
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 768px) {
+  .hero {
+    height: 70vh;
+  }
+
+  /* Texto y foto uno debajo del otro */
+  .home-estudio {
+    flex-direction: column;
+    gap: 40px;
+    padding: 64px 24px;
+  }
+
+  .home-estudio-foto {
+    width: 100%;
+  }
+
+  .letras {
+    padding-bottom: 80px;
+  }
+
+  .letras-fila {
+    font-size: 4.5rem;
+  }
+
+  .letras-fila-desplazada {
+    margin-left: -90px;
+  }
+
+  .letras-foto {
+    top: 60px;
+    width: 180px;
+  }
+}

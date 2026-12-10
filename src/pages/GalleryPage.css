@@ -1,0 +1,72 @@
+/* ===== CABECERA ===== */
+
+.galeria-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+/* ===== FILTROS ===== */
+
+.galeria-filtros {
+  display: flex;
+  flex-wrap: wrap; /* en móvil, si no caben, bajan a otra línea */
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+/* El botón seleccionado, relleno de crema */
+.boton-activo {
+  background-color: var(--color-crema);
+  color: var(--color-negro);
+}
+
+/* ===== REJILLA DE FOTOS ===== */
+
+/* Grid: 3 columnas iguales (1fr = "una parte del espacio disponible") */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.galeria-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.galeria-foto {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* todas con la misma forma, aunque las originales sean distintas */
+  object-fit: cover;
+  border-width: 4px;
+  transition: filter 0.4s;
+}
+
+/* Al pasar el ratón, la foto recupera el color */
+.galeria-foto:hover {
+  filter: grayscale(0%);
+}
+
+.galeria-item figcaption {
+  color: var(--color-gris);
+}
+
+/* ===== MÓVIL ===== */
+
+/* Tablet: 2 columnas */
+@media (max-width: 768px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Móvil pequeño: 1 columna */
+@media (max-width: 480px) {
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+}

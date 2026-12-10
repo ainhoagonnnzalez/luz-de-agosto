@@ -1,0 +1,10 @@
+[
+  { "id": 1, "category": "pareja", "image": "/images/galeria/galeria_1.jpg" },
+  { "id": 2, "category": "pareja", "image": "/images/galeria/galeria_2.jpg" },
+  { "id": 3, "category": "pareja", "image": "/images/galeria/galeria_3.jpg" },
+  { "id": 4, "category": "pareja", "image": "/images/galeria/galeria_4.jpg" },
+  { "id": 5, "category": "retrato", "image": "/images/galeria/galeria_5.jpg" },
+  { "id": 6, "category": "otros", "image": "/images/galeria/galeria_6.jpg" },
+  { "id": 7, "category": "pareja", "image": "/images/galeria/galeria_7.jpg" },
+  { "id": 8, "category": "retrato", "image": "/images/galeria/galeria_8.jpg" }
+]

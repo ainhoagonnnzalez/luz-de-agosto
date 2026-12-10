@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Sesión de retrato",
+    "description": "Una sesión tranquila, en estudio o en exterior, para retratos personales o de marca personal.",
+    "duration": "1 hora",
+    "price": "150 €",
+    "includes": ["15 fotos editadas", "Galería online privada", "Entrega en 7 días"]
+  },
+  {
+    "id": 2,
+    "name": "Sesión de pareja",
+    "description": "Fotos naturales de vosotros dos, en un lugar que tenga significado para vuestra historia.",
+    "duration": "1,5 horas",
+    "price": "220 €",
+    "includes": ["25 fotos editadas", "Galería online privada", "Localización a elegir en Barcelona"]
+  },
+  {
+    "id": 3,
+    "name": "Boda",
+    "description": "Contamos vuestro día de principio a fin, sin poses forzadas y sin perdernos los detalles.",
+    "duration": "Jornada completa",
+    "price": "desde 1.400 €",
+    "includes": ["Reunión previa", "Más de 400 fotos editadas", "Álbum impreso"]
+  },
+  {
+    "id": 4,
+    "name": "Marcas y producto",
+    "description": "Fotografía para tiendas online, redes sociales y catálogos, con un estilo cuidado y coherente.",
+    "duration": "Media jornada",
+    "price": "desde 300 €",
+    "includes": ["Hasta 20 productos", "Fondo y atrezo", "Fotos optimizadas para web"]
+  }
+]

@@ -1,0 +1,102 @@
+/* Tres tipografías de Google Fonts:
+   - Instrument Serif: títulos altos y estrechos
+   - Space Mono: etiquetas pequeñas tipo máquina de escribir
+   - Inter: texto normal
+   El @import tiene que ir SIEMPRE en la primera línea */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Space+Mono&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --color-negro: #0b0b0b;
+  --color-crema: #ece8df;
+  --color-gris: #9a958d;                      /* textos secundarios */
+  --color-borde: rgba(236, 232, 223, 0.35);   /* crema transparente para líneas finas */
+
+  --fuente-titulos: 'Instrument Serif', serif;
+  --fuente-etiquetas: 'Space Mono', monospace;
+  --fuente-texto: 'Inter', sans-serif;
+}
+
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-negro);
+  color: var(--color-crema);
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Títulos: serif, en mayúsculas y con las líneas muy juntas */
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  text-transform: uppercase; /* los pone en mayúsculas aunque los escribas en minúsculas */
+  line-height: 1;
+}
+
+h1 {
+  font-size: 4rem;
+}
+
+h2 {
+  font-size: 3rem;
+}
+
+h3 {
+  font-size: 1.8rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== CLASES QUE REUTILIZAREMOS EN TODA LA WEB ===== */
+
+/* Etiqueta pequeña encima de los títulos (tipo "CONOCE EL ESTUDIO") */
+.etiqueta {
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em; /* mucho espacio entre letras */
+}
+
+/* Botón de borde fino y redondeado */
+.boton {
+  display: inline-block;
+  padding: 6px 26px;
+  border: 1px solid var(--color-crema);
+  border-radius: 999px; /* un número muy alto = bordes totalmente redondos */
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  background: none;
+  color: var(--color-crema);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s; /* el cambio de color al pasar el ratón es suave */
+}
+
+.boton:hover {
+  background-color: var(--color-crema);
+  color: var(--color-negro);
+}
+
+/* Foto en blanco y negro con borde fino */
+.foto {
+  filter: grayscale(100%);
+  border: 6px solid var(--color-crema);
+}

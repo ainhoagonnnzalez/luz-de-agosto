@@ -1,0 +1,102 @@
+/* ===== CABECERA ===== */
+
+.servicios-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 56px;
+}
+
+.servicios-intro {
+  color: var(--color-gris);
+  max-width: 480px;
+}
+
+/* ===== TARJETAS ===== */
+
+/* 2 columnas iguales */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.servicio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px;
+  border: 1px solid var(--color-borde);
+  transition: border-color 0.3s;
+}
+
+/* Al pasar el ratón, el borde se vuelve crema del todo */
+.servicio:hover {
+  border-color: var(--color-crema);
+}
+
+.servicio-numero {
+  color: var(--color-gris);
+}
+
+.servicio-descripcion {
+  color: var(--color-gris);
+}
+
+/* Lista de lo que incluye: sin puntos, con una línea fina entre elementos */
+.servicio-incluye {
+  list-style: none; /* quita los puntos de la lista */
+}
+
+.servicio-incluye li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-borde);
+  font-size: 0.85rem;
+}
+
+/* margin-top: auto empuja el pie al fondo de la tarjeta.
+   Así todos los precios quedan alineados aunque los textos tengan distinta longitud */
+.servicio-pie {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 16px;
+}
+
+.servicio-precio {
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.servicio-duracion {
+  color: var(--color-gris);
+  margin-top: 6px;
+}
+
+/* ===== NOTA FINAL ===== */
+
+.servicios-nota {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 72px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.8rem;
+  text-transform: uppercase;
+}
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 768px) {
+  /* Una tarjeta debajo de otra */
+  .servicios-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .servicio {
+    padding: 28px;
+  }
+}
