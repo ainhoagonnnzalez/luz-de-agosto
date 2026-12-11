@@ -1,4 +1,4 @@
-/* ===== ESTRUCTURA: DOS COLUMNAS ===== */
+/* ESTRUCTURA: DOS COLUMNAS */
 
 .contacto {
   display: grid;
@@ -6,7 +6,7 @@
   gap: 80px;
 }
 
-/* ===== COLUMNA IZQUIERDA ===== */
+/* COLUMNA IZQUIERDA */
 
 .contacto-info {
   display: flex;
@@ -61,10 +61,31 @@
   background: none;
   border: none;
   border-bottom: 1px solid var(--color-borde);
+  border-radius: 0; /* NUEVO: Safari redondea los select por defecto */
   color: var(--color-crema);
   font-family: var(--fuente-texto); /* los inputs NO heredan la fuente por defecto */
   font-size: 0.95rem;
+  line-height: 1.5;
   outline: none; /* quitamos el borde azul del navegador... */
+}
+
+/* NUEVO: misma altura para los inputs y el select, así las líneas quedan alineadas */
+.campo input,
+.campo select {
+  height: 46px;
+}
+
+/* NUEVO: quitamos el estilo propio del navegador al select
+   y dibujamos nuestra flechita con una imagen SVG de fondo */
+.campo select {
+  appearance: none;
+  -webkit-appearance: none; /* lo mismo, para Safari */
+  cursor: pointer;
+  padding-right: 24px; /* hueco para que el texto no pise la flecha */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ece8df' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center; /* a la derecha y centrada en vertical */
+  background-size: 12px;
 }
 
 /* ...y en su lugar, la línea se vuelve crema al escribir */
@@ -94,7 +115,7 @@
   padding: 10px 40px;
 }
 
-/* ===== MENSAJE DE GRACIAS ===== */
+/* MENSAJE DE GRACIAS */
 
 .contacto-gracias {
   display: flex;
@@ -109,7 +130,7 @@
   color: var(--color-gris);
 }
 
-/* ===== MÓVIL ===== */
+/*  MÓVIL */
 
 @media (max-width: 768px) {
   /* Información arriba y formulario debajo */
