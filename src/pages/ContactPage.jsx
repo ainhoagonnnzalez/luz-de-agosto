@@ -1,10 +1,10 @@
 import { useState } from 'react'
-// Reutilizamos los servicios para el desplegable: si añades un servicio al JSON, aparece aquí solo
+// NUEVO: Axios para hacer la petición a nuestra API
+import axios from 'axios'
 import services from '../data/services.json'
 import './ContactPage.css'
 
-// Cómo es el formulario vacío. Lo guardamos FUERA del componente
-// porque lo usamos dos veces: al empezar y al vaciar el formulario
+// Cómo es el formulario vacío
 const formularioVacio = {
   nombre: '',
   email: '',
@@ -14,34 +14,47 @@ const formularioVacio = {
   mensaje: '',
 }
 
-function ContactPage() {
-  // Estado 1: lo que hay escrito en el formulario (un objeto con todos los campos)
-  const [formData, setFormData] = useState(formularioVacio)
+// NUEVO: la dirección de nuestra API, sacada de la variable de entorno.
+// import.meta.env es donde Vite guarda las variables del .env.local
+const API_URL = import.meta.env.VITE_API_URL
 
-  // Estado 2: si ya se ha enviado o no (true / false)
+function ContactPage() {
+  const [formData, setFormData] = useState(formularioVacio)
   const [enviado, setEnviado] = useState(false)
 
-  // Se ejecuta CADA VEZ que se escribe una letra en cualquier campo
-  function handleChange(event) {
-    // Sacamos el "name" y el "value" del campo que ha cambiado
-    const { name, value } = event.target
+  // NUEVO: ¿se está enviando ahora mismo? (para desactivar el botón)
+  const [enviando, setEnviando] = useState(false)
+  // NUEVO: ¿ha fallado el envío?
+  const [error, setError] = useState(false)
 
-    // Copiamos todo lo que ya había (...formData) y cambiamos SOLO ese campo
+  function handleChange(event) {
+    const { name, value } = event.target
     setFormData({ ...formData, [name]: value })
   }
 
-  // Se ejecuta al pulsar "Enviar"
-  function handleSubmit(event) {
-    // Evita que el navegador recargue la página (lo que hace un formulario por defecto)
+  // NUEVO: ahora es async porque tiene que ESPERAR la respuesta del servidor
+  async function handleSubmit(event) {
     event.preventDefault()
+    setEnviando(true) // empieza el envío
+    setError(false)   // borramos el error anterior, si lo había
 
-    // De momento no hay backend: mostramos los datos en la consola para comprobarlo
-    console.log('Datos del formulario:', formData)
+    try {
+      // La MISMA petición que hiciste en Postman, pero desde el código:
+      // POST a /api/contact con los datos del formulario en el body
+      await axios.post(`${API_URL}/api/contact`, formData)
 
-    setEnviado(true)
+      // Si llegamos aquí, el servidor ha respondido 200: todo bien
+      setEnviado(true)
+    } catch (err) {
+      // Si el servidor responde con error (400, 500) o no responde, venimos aquí
+      console.log('Error al enviar:', err)
+      setError(true)
+    } finally {
+      // finally se ejecuta SIEMPRE, haya ido bien o mal
+      setEnviando(false)
+    }
   }
 
-  // Vuelve a dejar el formulario vacío y lo enseña otra vez
   function handleReset() {
     setFormData(formularioVacio)
     setEnviado(false)
@@ -76,7 +89,6 @@ function ContactPage() {
 
       {/* ===== COLUMNA DERECHA: FORMULARIO O MENSAJE ===== */}
       <div className="contacto-formulario">
-        {/* Renderizado condicional: si "enviado" es true → mensaje. Si es false → formulario */}
         {enviado ? (
           <div className="contacto-gracias">
             <h3>¡Gracias, {formData.nombre}!</h3>
@@ -90,11 +102,6 @@ function ContactPage() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="formulario">
-            {/* Cada campo tiene:
-                - name: tiene que ser IGUAL que la propiedad en formData
-                - value: lo que se ve, sale del estado
-                - onChange: cada vez que escribes, se actualiza el estado */}
-
             <label className="campo">
               <span className="etiqueta">Nombre *</span>
               <input
@@ -106,7 +113,6 @@ function ContactPage() {
               />
             </label>
 
-            {/* Dos campos en la misma fila */}
             <div className="fila">
               <label className="campo">
                 <span className="etiqueta">Email *</span>
@@ -140,7 +146,6 @@ function ContactPage() {
                   required
                 >
                   <option value="">Elige una opción</option>
-                  {/* Una opción por cada servicio del JSON */}
                   {services.map((servicio) => (
                     <option key={servicio.id} value={servicio.name}>
                       {servicio.name}
@@ -172,8 +177,22 @@ function ContactPage() {
               />
             </label>
 
-            <button type="submit" className="boton formulario-boton">
-              Enviar
+            {/* NUEVO: si ha fallado, mostramos un aviso.
+                && significa "si error es true, pinta esto; si no, nada" */}
+            {error && (
+              <p>
+                No se ha podido enviar el mensaje. Inténtalo de nuevo en unos
+                minutos.
+              </p>
+            )}
+
+            {/* NUEVO: mientras se envía, el botón se desactiva y cambia el texto */}
+            <button
+              type="submit"
+              className="boton formulario-boton"
+              disabled={enviando}
+            >
+              {enviando ? 'Enviando…' : 'Enviar'}
             </button>
           </form>
         )}
